@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bug 收集板</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>🐛 Bug 收集板</h1>
+    <p class="subtitle">团队内部简单 Bug 记录工具</p>
+  </header>
+
+  <main class="container">
+    <section class="card form-card">
+      <h2>提交 Bug</h2>
+      <form id="bug-form">
+        <div class="form-row">
+          <label for="title">标题 <span class="required">*</span></label>
+          <input type="text" id="title" name="title" placeholder="简要描述问题" required />
+        </div>
+        <div class="form-row">
+          <label for="description">描述</label>
+          <textarea id="description" name="description" rows="3" placeholder="详细描述复现步骤、期望结果等"></textarea>
+        </div>
+        <div class="form-row-inline">
+          <div class="form-row">
+            <label for="severity">严重程度</label>
+            <select id="severity" name="severity">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+              <option value="critical">紧急</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="status">初始状态</label>
+            <select id="status" name="status">
+              <option value="pending" selected>待处理</option>
+              <option value="processing">处理中</option>
+              <option value="fixed">已修复</option>
+              <option value="closed">已关闭</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">提交</button>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Bug 列表</h2>
+        <div class="filters">
+          <input type="text" id="search-input" placeholder="搜索标题..." />
+          <select id="status-filter">
+            <option value="">全部状态</option>
+            <option value="pending">待处理</option>
+            <option value="processing">处理中</option>
+            <option value="fixed">已修复</option>
+            <option value="closed">已关闭</option>
+          </select>
+          <button id="refresh-btn" class="btn-secondary">刷新</button>
+        </div>
+      </div>
+      <div id="bug-list" class="bug-list"></div>
+      <div id="empty-tip" class="empty-tip" style="display:none;">暂无数据</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
